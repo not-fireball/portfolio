@@ -100,6 +100,36 @@
         body.light .dock .moon {
             display: inline-block;
         }
+        .hero {
+            --accent: #ffa76b;
+            padding: 0 1rem;
+            text-align: center;
+        }
+        
+        body.light .hero {
+            --accent: #a43a12;
+        }
+        
+        .hero h1 {
+            font-size: clamp(3rem, 12vw, 8rem);
+            line-height: 1.1;
+            min-height: 1.1em;
+            color: var(--accent);
+        }
+        
+        .hero p {
+            margin-top: 0.75rem;
+            font-size: clamp(1.15rem, 4vw, 1.8rem);
+        }
+        
+        #typed-name.typing::after {
+            content: "";
+            display: inline-block;
+            width: 0.05em;
+            height: 0.78em;
+            margin-left: 0.08em;
+            background: currentColor;
+        }
     </style>
 </head>
 <body>
@@ -132,6 +162,29 @@
             themeButton.setAttribute("aria-label", label);
             themeButton.title = label;
         });
+        const typedName = document.querySelector("#typed-name");
+        const fullName = typedName.textContent;
+        const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+        
+        if (!prefersReducedMotion.matches) {
+            typedName.textContent = "";
+            typedName.classList.add("typing");
+        
+            let lettersShown = 0;
+        
+            function typeNextLetter() {
+                lettersShown += 1;
+                typedName.textContent = fullName.slice(0, lettersShown);
+        
+                if (lettersShown < fullName.length) {
+                    setTimeout(typeNextLetter, 125);
+                } else {
+                    typedName.classList.remove("typing");
+                }
+            }
+        
+            typeNextLetter();
+        }
     </script>
 </body>
 </html>
