@@ -144,6 +144,10 @@
             animation: caret-blink 750ms step-end infinite;
         }
 
+        body.light #typed-name::after {
+            background: #000;
+        }
+
         @keyframes caret-blink {
             0%, 100% { visibility: visible; }
             50% { visibility: hidden; }
