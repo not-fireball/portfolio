@@ -4,29 +4,29 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fireball</title>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&display=swap" rel="stylesheet">
-
     <link rel="stylesheet" href="https://use.hugeicons.com/font/icons.css">
-
     <link rel="stylesheet" href="style.css">
-    
-    <meta content="Fireball1Official" property="og:title" />
-    <meta content="Hi! I'm fireball!" property="og:description" />
-    <meta content="https://fireball1official.xyz" property="og:url" />
-    <meta content="https://fireball1official.xyz" property="og:image" />
-    <meta content="#0e2a7d" name="theme-color" />
- 
+
+    <meta property="og:title" content="Fireball1Official">
+    <meta property="og:description" content="Hi! I'm fireball!">
+    <meta property="og:url" content="https://fireball1official.xyz">
+    <meta property="og:image" content="https://fireball1official.xyz">
+    <meta name="theme-color" content="#0e2a7d">
+
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
+
         body {
             background-color: #000;
-            color: #ffffff;
+            color: #fff;
             font-family: "Fredoka", sans-serif;
             height: 100vh;
             display: flex;
@@ -34,6 +34,7 @@
             align-items: center;
             text-align: center;
         }
+
         h1 {
             font-size: 3.5rem;
             font-weight: 500;
@@ -46,11 +47,11 @@
             left: 50%;
             transform: translateX(-50%);
             z-index: 1;
-        
+
             display: flex;
             gap: 12px;
             padding: 6px 12px;
-        
+
             border: 1px solid rgb(190 220 255 / 35%);
             border-radius: 999px;
             background: linear-gradient(
@@ -62,7 +63,7 @@
             box-shadow: inset 0 1px 0 rgb(255 255 255 / 28%),
                         0 8px 24px rgb(0 0 0 / 18%);
         }
-        
+
         .dock a,
         .dock button {
             display: grid;
@@ -76,52 +77,53 @@
             text-decoration: none;
             cursor: pointer;
         }
-        
+
         .dock a:hover,
         .dock button:hover {
             background: rgb(130 160 215 / 22%);
         }
-        
+
         .dock .hgi {
             font-size: 24px;
             line-height: 1;
         }
-        
+
         body.light {
             background-color: #edf4ff;
             color: #142447;
         }
-        
+
         .dock .moon,
         body.light .dock .sun {
             display: none;
         }
-        
+
         body.light .dock .moon {
             display: inline-block;
         }
+
         .hero {
-            --accent: #ffa76b;
+            --accent: #00bff0;
             padding: 0 1rem;
             text-align: center;
         }
-        
+
         body.light .hero {
-            --accent: #a43a12;
+            --accent: #007b9e;
         }
-        
+
         .hero h1 {
             font-size: clamp(3rem, 12vw, 8rem);
             line-height: 1.1;
             min-height: 1.1em;
             color: var(--accent);
         }
-        
+
         .hero p {
             margin-top: 0.75rem;
             font-size: clamp(1.15rem, 4vw, 1.8rem);
         }
-        
+
         #typed-name.typing::after {
             content: "";
             display: inline-block;
@@ -138,13 +140,12 @@
             <i class="hgi hgi-stroke hgi-rounded hgi-home-07" aria-hidden="true"></i>
         </a>
 
-        <button id="theme-toggle" type="button"
-                aria-label="Light Mode" title="Light Mode">
+        <button id="theme-toggle" type="button" aria-label="Light Mode" title="Light Mode">
             <i class="hgi hgi-stroke hgi-rounded hgi-sun-01 sun" aria-hidden="true"></i>
             <i class="hgi hgi-stroke hgi-rounded hgi-moon-02 moon" aria-hidden="true"></i>
         </button>
     </nav>
-    
+
     <main class="hero" id="home">
         <h1 aria-label="Fireball">
             <span id="typed-name" aria-hidden="true">Fireball</span>
@@ -154,35 +155,51 @@
 
     <script>
         const themeButton = document.querySelector("#theme-toggle");
-    
+
         themeButton.addEventListener("click", () => {
             const isLight = document.body.classList.toggle("light");
             const label = isLight ? "Switch to dark mode" : "Switch to light mode";
-    
+
             themeButton.setAttribute("aria-label", label);
             themeButton.title = label;
         });
+
         const typedName = document.querySelector("#typed-name");
         const fullName = typedName.textContent;
         const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-        
+
         if (!prefersReducedMotion.matches) {
+            const typingDelay = 175;
+            const erasingDelay = 115;
+            const fullNamePause = 1600;
+            const emptyPause = 300;
+            let lettersShown = 0;
+
             typedName.textContent = "";
             typedName.classList.add("typing");
-        
-            let lettersShown = 0;
-        
+
             function typeNextLetter() {
                 lettersShown += 1;
                 typedName.textContent = fullName.slice(0, lettersShown);
-        
-                if (lettersShown < fullName.length) {
-                    setTimeout(typeNextLetter, 125);
+
+                if (lettersShown === fullName.length) {
+                    setTimeout(eraseNextLetter, fullNamePause);
                 } else {
-                    typedName.classList.remove("typing");
+                    setTimeout(typeNextLetter, typingDelay);
                 }
             }
-        
+
+            function eraseNextLetter() {
+                lettersShown -= 1;
+                typedName.textContent = fullName.slice(0, lettersShown);
+
+                if (lettersShown === 0) {
+                    setTimeout(typeNextLetter, emptyPause);
+                } else {
+                    setTimeout(eraseNextLetter, erasingDelay);
+                }
+            }
+
             typeNextLetter();
         }
     </script>
