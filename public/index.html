@@ -134,15 +134,15 @@
         #typed-name::after {
             content: "";
             display: inline-block;
-            width: 2px;
-            height: 0.65em;
+            width: 0.1em;
+            height: 0.78em;
             margin-left: 0.08em;
-            background: currentColor;
+            background: #ffa500;
             visibility: hidden;
         }
 
         #typed-name.typing::after {
-            animation: caret-blink 600ms step-end infinite;
+            animation: caret-blink 750ms step-end infinite;
         }
 
         @keyframes caret-blink {
@@ -186,7 +186,7 @@
         const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
         if (!prefersReducedMotion.matches) {
-            const typingDelay = 175;
+            const typingDelay = 210;
             const erasingDelay = 115;
             const fullNamePause = 1600;
             const emptyPause = 300;
