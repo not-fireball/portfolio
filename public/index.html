@@ -7,7 +7,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&amp;family=Nunito:wght@600&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://use.hugeicons.com/font/icons.css">
     <link rel="stylesheet" href="style.css">
 
@@ -103,17 +103,17 @@
         }
 
         .hero {
-            --accent: #00bff0;
+            --accent: #528bff;
             padding: 0 1rem;
             text-align: center;
         }
 
         body.light .hero {
-            --accent: #007b9e;
+            --accent: #2455be;
         }
 
         .hero h1 {
-            font-size: clamp(3rem, 12vw, 8rem);
+            font-size: clamp(3rem, 10vw, 6.5rem);
             line-height: 1.1;
             min-height: 1.1em;
             color: var(--accent);
@@ -121,16 +121,33 @@
 
         .hero p {
             margin-top: 0.75rem;
-            font-size: clamp(1.15rem, 4vw, 1.8rem);
+            font-family: "Nunito", sans-serif;
+            font-size: clamp(1rem, 3vw, 1.4rem);
+            font-weight: 600;
+            color: #b8c2d3;
+        }
+
+        body.light .hero p {
+            color: #475569;
+        }
+
+        #typed-name::after {
+            content: "";
+            display: inline-block;
+            width: 2px;
+            height: 0.65em;
+            margin-left: 0.08em;
+            background: currentColor;
+            visibility: hidden;
         }
 
         #typed-name.typing::after {
-            content: "";
-            display: inline-block;
-            width: 0.05em;
-            height: 0.78em;
-            margin-left: 0.08em;
-            background: currentColor;
+            animation: caret-blink 600ms step-end infinite;
+        }
+
+        @keyframes caret-blink {
+            0%, 100% { visibility: visible; }
+            50% { visibility: hidden; }
         }
     </style>
 </head>
@@ -150,7 +167,7 @@
         <h1 aria-label="Fireball">
             <span id="typed-name" aria-hidden="true">Fireball</span>
         </h1>
-        <p><strong>I build things worth clicking.</strong></p>
+        <p>I build things worth clicking.</p>
     </main>
 
     <script>
@@ -176,13 +193,16 @@
             let lettersShown = 0;
 
             typedName.textContent = "";
-            typedName.classList.add("typing");
 
             function typeNextLetter() {
+                if (lettersShown === 0) {
+                    typedName.classList.add("typing");
+                }
                 lettersShown += 1;
                 typedName.textContent = fullName.slice(0, lettersShown);
 
                 if (lettersShown === fullName.length) {
+                    typedName.classList.remove("typing");
                     setTimeout(eraseNextLetter, fullNamePause);
                 } else {
                     setTimeout(typeNextLetter, typingDelay);
@@ -190,10 +210,14 @@
             }
 
             function eraseNextLetter() {
+                if (lettersShown === fullName.length) {
+                    typedName.classList.add("typing");
+                }
                 lettersShown -= 1;
                 typedName.textContent = fullName.slice(0, lettersShown);
 
                 if (lettersShown === 0) {
+                    typedName.classList.remove("typing");
                     setTimeout(typeNextLetter, emptyPause);
                 } else {
                     setTimeout(eraseNextLetter, erasingDelay);
