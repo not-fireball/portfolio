@@ -45,6 +45,7 @@ h1,h2,h3,p{margin:0}
 .description{font-family:Nunito,sans-serif;color:var(--muted);line-height:1.65;font-size:1.05rem;margin-top:18px;max-width:430px}
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .btn{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);padding:13px 20px;border-radius:14px;font-weight:500;transition:transform .2s,background .2s}
+.right-arrow{display:inline-block;width:1.15em;height:1.15em;flex-shrink:0;background:currentColor;-webkit-mask:url("right-arrow.svg") center/contain no-repeat;mask:url("right-arrow.svg") center/contain no-repeat}
 .btn:hover{transform:translateY(-3px);background:var(--panel)}
 .btn.primary{background:var(--accent);color:var(--bg);border-color:var(--accent)}
 .portrait{position:relative;isolation:isolate;min-width:0;aspect-ratio:4/5;display:grid;place-items:center}
@@ -100,7 +101,7 @@ footer{display:flex;justify-content:center;text-align:center;gap:15px;flex-wrap:
           <h1 aria-label="Fireball"><span id="typed-name" aria-hidden="true">Fireball</span></h1>
           <p class="tagline">I build things worth clicking.</p>
           
-          <div class="actions"><a class="btn primary" href="#projects">Explore my work <i class="hgi hgi-stroke hgi-rounded hgi-arrow-right-big" aria-hidden="true"></i></a><a class="btn" href="#about">Get to know me</a></div>
+          <div class="actions"><a class="btn primary" href="#projects">Explore my work <span class="right-arrow" aria-hidden="true"></span></a><a class="btn" href="#about">Get to know me</a></div>
         </div>
         <div class="portrait">
           <img src="fireball_waving.png" alt="Fireball's panda-themed Roblox avatar waving" fetchpriority="high">
@@ -119,11 +120,11 @@ footer{display:flex;justify-content:center;text-align:center;gap:15px;flex-wrap:
       </section>
       <section class="content" id="projects">
         <h2 class="section-title">Things I've been building.</h2>
-        <article class="tile project-card"><div class="project-icon" aria-hidden="true">&lt;/&gt;</div><div><h3>This portfolio</h3><p>My personal space to share what I create and what I'm working on.</p><a class="btn" href="https://github.com/not-fireball/portfolio">View source ↗</a></div></article>
+        <article class="tile project-card"><div class="project-icon" aria-hidden="true">&lt;/&gt;</div><div><h3>This portfolio</h3><p>My personal space to share what I create and what I'm working on.</p><a class="btn" href="https://github.com/not-fireball/portfolio">View source <span class="right-arrow" aria-hidden="true"></span></a></div></article>
       </section>
       <section class="content" id="contact">
         <h2 class="section-title">Find me online.</h2>
-        <div class="tile"><h3>Let's connect.</h3><p>Explore my work and find me on GitHub.</p><div class="actions"><a class="btn primary" href="https://github.com/not-fireball">GitHub ↗</a></div></div>
+        <div class="tile"><h3>Let's connect.</h3><p>Explore my work and find me on GitHub.</p><div class="actions"><a class="btn primary" href="https://github.com/not-fireball">GitHub <span class="right-arrow" aria-hidden="true"></span></a></div></div>
       </section>
       <footer><span>by fireball :&gt;</span></footer>
     </main>
