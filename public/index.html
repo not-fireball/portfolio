@@ -134,15 +134,12 @@
         #typed-name::after {
             content: "";
             display: inline-block;
-            width: 0.05em;
+            width: 0.06em;
             border-radius: 0.025em;
             height: 0.78em;
             margin-left: 0.08em;
             background: #ffa500;
-            visibility: hidden;
-        }
-
-        #typed-name.typing::after {
+            visibility: visible;
             animation: caret-blink 750ms step-end infinite;
         }
 
