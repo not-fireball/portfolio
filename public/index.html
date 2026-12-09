@@ -15,7 +15,7 @@
     <meta property="og:description" content="Hi! I'm fireball!">
     <meta property="og:url" content="https://fireball1official.xyz">
     <meta property="og:image" content="https://fireball1official.xyz/fireball_waving.png">
-    <meta name="theme-color" content="#111411">
+    <meta name="theme-color" content="#101010">
     <link rel="icon" type="image/png" href="/fireball_circle.png">
 
     <style>
@@ -79,7 +79,7 @@ footer{display:flex;justify-content:center;text-align:center;gap:15px;flex-wrap:
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
+<body class="dark">
     <nav class="dock" aria-label="Site navigation">
         <div class="dock-links">
         <a href="#home" aria-label="Home" title="Home">
@@ -99,7 +99,7 @@ footer{display:flex;justify-content:center;text-align:center;gap:15px;flex-wrap:
         </a>
 
         </div>
-        <button id="theme-toggle" type="button" aria-label="Bamboo theme. Switch to dark mode" title="Bamboo theme · Switch to dark mode">
+        <button id="theme-toggle" type="button" aria-label="Dark theme. Switch to light mode" title="Dark theme · Switch to light mode">
             <i class="hgi hgi-stroke hgi-rounded hgi-leaf-01 leaf" aria-hidden="true"></i>
             <i class="hgi hgi-stroke hgi-rounded hgi-moon-02 moon" aria-hidden="true"></i>
             <i class="hgi hgi-stroke hgi-rounded hgi-sun-01 sun" aria-hidden="true"></i>
@@ -146,8 +146,8 @@ footer{display:flex;justify-content:center;text-align:center;gap:15px;flex-wrap:
 
     <script>
         const themeButton = document.querySelector("#theme-toggle");
-        const themes = ["bamboo", "dark", "light"];
-        let theme = "bamboo";
+        const themes = ["dark", "light", "bamboo"];
+        let theme = "dark";
         try { const saved = localStorage.getItem("fireball-theme-v2"); if (themes.includes(saved)) theme = saved; } catch {}
         function syncTheme() {
             document.body.classList.remove("dark", "light");
